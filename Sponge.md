@@ -67,11 +67,13 @@ public interface ISpongeBootstrap {
 
      private final Logger logger;
      private final PluginContainer container;
+     private final Path configDirectory;
 
      @Inject
-     public SpongeLoader(Logger logger, PluginContainer container) {
+     public SpongeLoader(Logger logger, PluginContainer container, @ConfigDir(sharedRoot = false) Path configDirectory) {
          this.logger = logger;
          this.container = container;
+         this.configDirectory = configDirectory;
 +        initialize();
      }
 
@@ -82,8 +84,8 @@ public interface ISpongeBootstrap {
 
 +    @Override
 +    public void initiateBootstrap(Class<?> aClass, JarInJarClassLoader jarInJarClassLoader) throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException {
-+        Constructor<?> constructor = aClass.getConstructor(JarInJarClassLoader.class, Logger.class, PluginContainer.class);
-+        bootstrap = (ISpongeBootstrap) constructor.newInstance(jarInJarClassLoader, logger, container);
++        Constructor<?> constructor = aClass.getConstructor(JarInJarClassLoader.class, Logger.class, PluginContainer.class, Path.class);
++        bootstrap = (ISpongeBootstrap) constructor.newInstance(jarInJarClassLoader, logger, container, configDirectory);
 +    }
 
 +    @Override
@@ -154,18 +156,20 @@ public class SpongeBootstrap extends AbstractBootstrap implements ISpongeBootstr
 
     private final Logger logger;
     private final PluginContainer pluginContainer;
+    private final Path configDirectory;
 
     // If this is changed the SpongeLoader needs to be changed too
-    public MDDTestSponge(JarInJarClassLoader classLoader, Logger logger, PluginContainer pluginContainer) {
+    public MDDTestSponge(JarInJarClassLoader classLoader, Logger logger, PluginContainer pluginContainer, Path configDirectory) {
         super(classLoader);
         this.logger = logger;
         this.pluginContainer = pluginContainer;
+        this.configDirectory = configDirectory;
     }
 
     @Override
     public void onServerStart(GameStartedServerEvent event) {
         try {
-            DependencyManager manager =  new DependencyManager(new File("cache").toPath());
+            DependencyManager manager = new DependencyManager(new File(configDirectory.toFile(), "cache").toPath());
             manager.loadFromResource(getClass().getClassLoader().getResource("runtimeDownload.txt"));
 
             Executor executor = Executors.newCachedThreadPool();
