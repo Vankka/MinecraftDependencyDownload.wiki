@@ -73,8 +73,7 @@ public class MDDTestVelocity {
             manager.relocateAll(executor).join();
             manager.loadAll(executor, new VelocityClasspathAppender(this, proxyServer)).join();
         } catch (StartupException e) {
-            logger.error("Failed to load dependencies");
-            t.printStackTrace();
+            logger.error("Failed to load dependencies", e);
             return;
         }
     }
