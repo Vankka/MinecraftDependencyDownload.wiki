@@ -72,8 +72,8 @@ public class MDDTestVelocity {
             manager.downloadAll(executor, Collections.singletonList(new StandardRepository("https://repo.example.com/maven2"))).join();
             manager.relocateAll(executor).join();
             manager.loadAll(executor, new VelocityClasspathAppender(this, proxyServer)).join();
-        } catch (StartupException e) {
-            logger.error("Failed to load dependencies", e);
+        } catch (Throwable t) {
+            logger.error("Failed to load dependencies", t);
             return;
         }
     }
