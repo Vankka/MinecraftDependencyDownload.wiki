@@ -40,9 +40,7 @@ If the main part of the plugin is the root project, you can use `rootProject` in
 ```diff
  package com.example.bukkit.loader;
 
- import dev.vankka.mcruntimedependencydownload.bukkit.loader.BukkitLoader;
-
- import java.net.URL;
+...
 
 -public class BukkitLoader extends JavaPlugin {
 +public class BukkitLoader extends BukkitLoader {
@@ -107,17 +105,7 @@ If the main part of the plugin is the root project, you can use `rootProject` in
 ```java
 package com.example.bukkit.bootstrap;
 
-import com.google.gson.JsonObject;
-import dev.vankka.dependencydownload.DependencyManager;
-import dev.vankka.dependencydownload.repository.StandardRepository;
-import dev.vankka.mcruntimedependencydownload.bukkit.bootstrap.BukkitBootstrap;
-import dev.vankka.mcruntimedependencydownload.classloader.JarInJarClassLoader;
-import org.bukkit.plugin.java.JavaPlugin;
-
-import java.io.File;
-import java.util.Collections;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
+...
 
 public class BukkitBootstrap extends BukkitBootstrap {
 
