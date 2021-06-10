@@ -43,7 +43,7 @@ If the main part of the plugin is the root project, you can use `rootProject` in
 ...
 
 -public class BukkitLoader extends JavaPlugin {
-+public class BukkitLoader extends BukkitLoader {
++public class BukkitLoader extends dev.vankka.mcruntimedependencydownload.bukkit.loader.BukkitLoader {
     
 +    @Override
 +    public String getBootstrapClassName() {
@@ -107,7 +107,7 @@ package com.example.bukkit.bootstrap;
 
 ...
 
-public class BukkitBootstrap extends BukkitBootstrap {
+public class BukkitBootstrap extends dev.vankka.mcruntimedependencydownload.bukkit.bootstrap.BukkitBootstrap {
 
     // Do not change the parameters on this constructor
     public BukkitBootstrap(JarInJarClassLoader classLoader, JavaPlugin plugin) {
