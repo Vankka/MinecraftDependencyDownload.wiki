@@ -177,8 +177,7 @@ public class SpongeBootstrap extends AbstractBootstrap implements ISpongeBootstr
             manager.relocateAll(executor).join();
             manager.loadAll(executor, new VelocityClasspathAppender(this, proxyServer)).join();
         } catch (StartupException e) {
-            logger.error("Failed to load dependencies");
-            e.printStackTrace();
+            logger.error("Failed to load dependencies", e);
             return;
         }
 
