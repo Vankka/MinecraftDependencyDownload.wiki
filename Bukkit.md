@@ -125,7 +125,7 @@ public class BukkitBootstrap extends BukkitBootstrap {
             dependencyManager.downloadAll(executor, Collections.singletonList(new StandardRepository("https://repo.example.com/maven2"))).join();
             dependencyManager.relocateAll(executor).join();
             dependencyManager.loadAll(executor, getClassLoader()).join();
-        } catch (StartupException e) {
+        } catch (Throwable t) {
             getPlugin().getLogger().severe("Failed to load dependencies");
             e.printStackTrace();
             getPlugin().getServer().getPluginManager().disablePlugin(getPlugin());
