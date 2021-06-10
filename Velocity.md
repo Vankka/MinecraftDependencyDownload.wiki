@@ -58,10 +58,14 @@ public class MDDTestVelocity {
     @Inject
     private ProxyServer proxyServer;
 
+    @Inject
+    @DataDirectory
+    private Path pluginDirectory;
+
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
         try {
-            DependencyManager manager =  new DependencyManager(new File("cache").toPath());
+            DependencyManager manager =  new DependencyManager(new File(pluginDirectory.toFile(), "cache").toPath());
             manager.loadFromResource(getClass().getClassLoader().getResource("runtimeDownload.txt"));
 
             Executor executor = Executors.newCachedThreadPool();
