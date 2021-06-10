@@ -43,21 +43,7 @@ Since Velocity has exposed a API to append classes to the classpath, we don't ne
 ```java
 package com.example.velocity;
 
-import com.google.inject.Inject;
-import com.velocitypowered.api.event.proxy.ProxyInitializeEvent;
-import com.velocitypowered.api.event.Subscribe;
-import com.velocitypowered.api.plugin.Plugin;
-import com.velocitypowered.api.proxy.ProxyServer;
-import dev.vankka.dependencydownload.DependencyManager;
-import dev.vankka.dependencydownload.repository.StandardRepository;
-import dev.vankka.mcruntimedependencydownload.velocity.classpath.VelocityClasspathAppender;
-import org.json.JSONObject;
-import org.slf4j.Logger;
-
-import java.io.File;
-import java.util.Collections;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
+...
 
 @Plugin(
         id = "example-plugin",
@@ -76,15 +62,16 @@ public class MDDTestVelocity {
     public void onProxyInitialization(ProxyInitializeEvent event) {
         try {
             DependencyManager manager =  new DependencyManager(new File("cache").toPath());
-            manager.loadFromResource(getClass().getClassLoader().getResource("runtimeDownloadOnly.txt"));
+            manager.loadFromResource(getClass().getClassLoader().getResource("runtimeDownload.txt"));
 
             Executor executor = Executors.newCachedThreadPool();
-            manager.downloadAll(executor, Collections.singletonList(new StandardRepository("https://repo1.maven.org/maven2"))).join();
+            manager.downloadAll(executor, Collections.singletonList(new StandardRepository("https://repo.example.com/maven2"))).join();
             manager.relocateAll(executor).join();
             manager.loadAll(executor, new VelocityClasspathAppender(this, proxyServer)).join();
-        } catch (Throwable t) {
+        } catch (StartupException e) {
             logger.error("Failed to load dependencies");
             t.printStackTrace();
+            return;
         }
     }
 }
