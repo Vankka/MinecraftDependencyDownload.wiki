@@ -66,7 +66,7 @@ If the main part of the plugin is the root project, you can use `rootProject` in
 ```diff
  name: ExamplePlugin
  version: 1.0
-+main: com.example.bukkit.loader.BukkitLoader 
++main: com.example.bukkit.loader.BukkitLoader
 ```
 
 ## Bootstrap
