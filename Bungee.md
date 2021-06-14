@@ -130,7 +130,7 @@ public class BungeeBootstrap extends dev.vankka.mcruntimedependencydownload.bung
             dependencyManager.loadFromResource(getClassLoader().getResource("runtimeDownload.txt"));
             dependencyManager.downloadAll(executor, Collections.singletonList(new StandardRepository("https://repo.example.com/maven2"))).join();
             dependencyManager.relocateAll(executor).join();
-            dependencyManager.loadAll(executor, getClassLoader()).join();
+            dependencyManager.loadAll(executor, getClasspathAppender()).join();
         } catch (Throwable t) {
             getPlugin().getLogger().severe("Failed to load dependencies");
             e.printStackTrace();
