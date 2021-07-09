@@ -77,6 +77,10 @@ public interface ISpongeBootstrap {
 +        initialize();
      }
 
++    private Optional<ISpongeBootstrap> bootstrap() {
++        return Optional.ofNullable(bootstrap);
++    }
+
 +    @Override
 +    public String getBootstrapClassName() {
 +        return "com.example.sponge.bootstrap.SpongeBootstrap";
@@ -106,7 +110,7 @@ public interface ISpongeBootstrap {
      @Listener
      public void onServerStart(GameStartedServerEvent event) {
 -        // plugin enable logic
-+        bootstrap.onServerStart(event);
++        bootstrap().ifPresent(bootstrap -> bootstrap.onServerStart(event));
      }
 }
 ```
