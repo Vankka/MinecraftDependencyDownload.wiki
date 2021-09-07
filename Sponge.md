@@ -163,7 +163,7 @@ public class SpongeBootstrap extends AbstractBootstrap implements ISpongeBootstr
     private final Path configDirectory;
 
     // If this is changed the SpongeLoader needs to be changed too
-    public MDDTestSponge(JarInJarClassLoader classLoader, Logger logger, PluginContainer pluginContainer, Path configDirectory) {
+    public SpongeBootstrap(JarInJarClassLoader classLoader, Logger logger, PluginContainer pluginContainer, Path configDirectory) {
         super(classLoader);
         this.logger = logger;
         this.pluginContainer = pluginContainer;
