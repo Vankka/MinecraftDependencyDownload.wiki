@@ -173,7 +173,7 @@ public class SpongeBootstrap extends AbstractBootstrap implements ISpongeBootstr
     @Override
     public void onServerStart(GameStartedServerEvent event) {
         try {
-            DependencyManager manager = new DependencyManager(new File(configDirectory.toFile(), "cache").toPath());
+            DependencyManager manager = new DependencyManager(configDirectory.resolve("cache"));
             manager.loadFromResource(getClass().getClassLoader().getResource("runtimeDownload.txt"));
 
             Executor executor = Executors.newCachedThreadPool();
