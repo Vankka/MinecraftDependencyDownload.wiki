@@ -50,7 +50,7 @@ package com.example.velocity;
         name = "ExamplePlugin",
         version = "1.0.0"
 )
-public class MDDTestVelocity {
+public class VelocityPlugin {
 
     @Inject
     private Logger logger;
@@ -65,7 +65,7 @@ public class MDDTestVelocity {
     @Subscribe
     public void onProxyInitialization(ProxyInitializeEvent event) {
         try {
-            DependencyManager manager =  new DependencyManager(new File(pluginDirectory.toFile(), "cache").toPath());
+            DependencyManager manager =  new DependencyManager(pluginDirectory.resolve("cache"));
             manager.loadFromResource(getClass().getClassLoader().getResource("runtimeDownload.txt"));
 
             Executor executor = Executors.newCachedThreadPool();
