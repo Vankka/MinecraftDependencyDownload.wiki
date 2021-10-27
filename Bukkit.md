@@ -21,7 +21,7 @@ This guide is for Gradle, that is also the only way to use the DependencyDownloa
 
  dependencies {
      compileOnly 'org.bukkit:bukkit:1.16.5-R0.1-SNAPSHOT'
-+    implementation 'dev.vankka.MinecraftDependencyDownload:bukkit-loader:VERSION'
++    implementation 'dev.vankka.minecraftdependencydownload:bukkit-loader:VERSION'
  }
 
  jar {
@@ -88,7 +88,7 @@ If the main part of the plugin is the root project, you can use `rootProject` in
 
  dependencies {
      compileOnly 'org.bukkit:bukkit:1.16.5-R0.1-SNAPSHOT'
-+    implementation 'dev.vankka.MinecraftDependencyDownload:bukkit:VERSION'
++    implementation 'dev.vankka.minecraftdependencydownload:bukkit:VERSION'
  }
 
  jar {
