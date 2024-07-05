@@ -23,7 +23,7 @@ This guide is for Gradle, that is also the only way to use the DependencyDownloa
      compileOnly 'org.spongepowered:spongeapi:7.3.0'
      annotationProcessor 'org.spongepowered:spongeapi:7.3.0'
 
-+     implementation 'dev.vankka.dependencydownload:jarinjar-loader:VERSION'
++     implementation 'dev.vankka.dependencydownload-jarinjar-loader:VERSION'
  }
 
  jar {
@@ -137,7 +137,7 @@ public interface ISpongeBootstrap {
      annotationProcessor 'org.spongepowered:spongeapi:7.3.0'
 
 +    compileOnly project(':sponge:loader')
-+    implementation 'dev.vankka.dependencydownload:common-bootstrap:1.0.0'
++    implementation 'dev.vankka.dependencydownload-jarinjar-bootstrap:1.0.0'
  }
 
  jar {
