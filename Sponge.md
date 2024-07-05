@@ -1,4 +1,8 @@
 # How to apply for Sponge
+
+[![Maven Central](https://img.shields.io/maven-central/v/dev.vankka/dependencydownload-jarinjar-common?label=release)](https://central.sonatype.com/search?q=g%3Adev.vankka+dependencydownload-jarinjar)
+[![Sonatype Nexus (Snapshots)](https://img.shields.io/nexus/s/dev.vankka/dependencydownload-jarinjar-common?label=dev&server=https%3A%2F%2Fs01.oss.sonatype.org)](https://s01.oss.sonatype.org/#view-repositories;snapshots~browsestorage~dev/vankka)
+
 Due to Sponge not exposing a way to load dependencies in during runtime, we need to have our own ClassLoader load them in, for that we'll need that ClassLoader to load in our plugin's code (that's going to use those dependencies) as well. We also need to make a interface that can post state changes to the bootstrap from the loader class.
 
 This guide is for Gradle, that is also the only way to use the DependencyDownload metadata generation plugin
