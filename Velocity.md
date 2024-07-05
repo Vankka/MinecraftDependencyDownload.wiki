@@ -30,7 +30,7 @@ Since Velocity has exposed a API to append classes to the classpath, we don't ne
      compileOnly 'com.velocitypowered:velocity-api:1.1.0'
      annotationProcessor 'com.velocitypowered:velocity-api:1.1.0'
 
-+    implementation 'dev.vankka.minecraftdependencydownload:velocity:VERSION'
++    implementation 'dev.vankka.minecraftdependencydownload-velocity:VERSION'
  }
 
  jar {
