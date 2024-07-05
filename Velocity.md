@@ -1,4 +1,8 @@
 # How to apply for Velocity
+
+[![Maven Central](https://img.shields.io/maven-central/v/dev.vankka/minecraftdependencydownload-velocity?label=release)](https://central.sonatype.com/search?q=g%3Adev.vankka+minecraftdependencydownload-velocity)
+[![Sonatype Nexus (Snapshots)](https://img.shields.io/nexus/s/dev.vankka/minecraftdependencydownload-velocity?label=dev&server=https%3A%2F%2Fs01.oss.sonatype.org)](https://s01.oss.sonatype.org/#view-repositories;snapshots~browsestorage~dev/vankka)
+
 Since Velocity has exposed a API to append classes to the classpath, we don't need to have our own ClassLoader, and the setup is simple
 
 ### velocity/build.gradle
