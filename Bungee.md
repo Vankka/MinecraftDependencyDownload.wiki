@@ -24,7 +24,7 @@ This guide is for Gradle, that is also the only way to use the DependencyDownloa
 
  dependencies {
      compileOnly 'net.md-5:bungeecord-api:1.16-R0.4'
-+    implementation 'dev.vankka.minecraftdependencydownload:bungee-loader:VERSION'
++    implementation 'dev.vankka.minecraftdependencydownload-bungee-loader:VERSION'
  }
 
  jar {
@@ -94,7 +94,7 @@ If the main part of the plugin is the root project, you can use `rootProject` in
 
  dependencies {
      compileOnly 'net.md-5:bungeecord-api:1.16-R0.4'
-+    implementation 'dev.vankka.minecraftdependencydownload:bungee:VERSION'
++    implementation 'dev.vankka.minecraftdependencydownload-bungee:VERSION'
  }
 
  jar {
